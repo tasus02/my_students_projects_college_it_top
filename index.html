@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Работы студентов | IT-проекты</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #070b18;
+      color: #ffffff;
+      line-height: 1.6;
+    }
+
+    header {
+      min-height: 100vh;
+      padding: 30px 8%;
+      background:
+        radial-gradient(circle at top left, rgba(213, 97, 211, 0.25), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(213, 97, 211, 0.25), transparent 35%),
+        #070b18;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 90px;
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: bold;
+      color: #ffffff;
+      letter-spacing: 1px;
+    }
+
+    .menu a {
+      color: #d9e2ff;
+      text-decoration: none;
+      margin-left: 25px;
+      transition: 0.3s;
+    }
+
+    .menu a:hover {
+      color: #AA00FF;
+    }
+
+    .hero {
+      max-width: 850px;
+    }
+
+    .hero h1 {
+      font-size: 58px;
+      line-height: 1.1;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 span {
+      color: #AA00FF;
+    }
+
+    .hero p {
+      font-size: 20px;
+      color: #b7c4e8;
+      margin-bottom: 35px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #AA00FF, #AA00FF);
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      box-shadow: 0 0 25px #AA00FF;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 0 35px #AA00FF;
+    }
+
+    section {
+      padding: 80px 8%;
+    }
+
+    .section-title {
+      font-size: 38px;
+      margin-bottom: 20px;
+      color: #AA00FF;
+    }
+
+    .section-text {
+      max-width: 900px;
+      color: #b7c4e8;
+      font-size: 18px;
+      margin-bottom: 40px;
+    }
+
+    .screenshots {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 30px;
+      align-items: stretch;
+    }
+
+    .screen-card {
+      border: 2px dashed #AA00FF;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(12px);
+      overflow: hidden;
+      color: #8fa4d9;
+      transition: 0.3s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .screen-card.big {
+      min-height: 520px;
+    }
+
+    .screen-card.small {
+      min-height: 520px;
+    }
+
+    .screen-card img {
+      width: 100%;
+      height: 440px;
+      object-fit: contain;
+      display: block;
+      background: #101424;
+      padding: 10px;
+    }
+
+    .screen-card p {
+      padding: 14px;
+      font-size: 18px;
+      text-align: center;
+      color: #aebcff;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .screen-card:hover {
+      transform: scale(1.02);
+      border-color: #7a5cff;
+      box-shadow: 0 0 25px rgba(122, 92, 255, 0.25);
+    }
+
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .work-card {
+      padding: 25px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+      border: 1px solid rgba(255,255,255,0.12);
+      transition: 0.3s;
+    }
+
+    .work-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 35px rgba(0, 234, 255, 0.16);
+    }
+
+    .work-card h3 {
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+
+    .work-card p {
+      color: #b7c4e8;
+      margin-bottom: 18px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 20px;
+      background: rgba(0, 234, 255, 0.14);
+      color: #8B00D1;
+      font-size: 14px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: #050814;
+      color: #7786b5;
+    }
+
+    @media (max-width: 900px) {
+      .hero h1 {
+        font-size: 42px;
+      }
+
+      .screenshots,
+      .works-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .screen-card.big,
+      .screen-card.small {
+        min-height: auto;
+      }
+
+      .screen-card img {
+        height: auto;
+        max-height: 420px;
+      }
+
+      nav {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .menu a {
+        margin: 0 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header id="home">
+    <nav>
+      <div class="logo">Колледж <span>IT TOP</span></div>
+      <div class="menu">
+        <a href="#screens">Работы</a>
+      </div>
+    </nav>
+
+    <div class="hero">
+      <h1>Галерея <span>IT-работ</span> студентов</h1>
+      <p>
+        На данном сайте представленные работы студентов 1 и 2 курса специальности. Под руководством старшего преподавателя Сусловой Татьяна Андреевны.
+      </p>
+      <a href="#screens" class="btn">Смотреть проекты</a>
+    </div>
+  </header>
+
+  <section id="screens">
+    <h2 class="section-title"> Программа для учета оценок учащихся. Шульмин Денис 2 курс</h2>
+    <p class="section-text">
+     Не требовательна к железу компьютера, а так же не нуждается в интернете. В ней есть все необходимые функции для ведения учета: управление студентами, преподавателями, группами, предметами и так далее. Язык С#/WinForm, Базы данных SQL.
+    </p>
+
+    <div class="screenshots">
+      <div class="screen-card">
+        <div>
+            <img src="/img/denis1.jpg">
+          <p>Форма учета оценок</p>
+        </div>
+      </div>
+
+      <div class="screen-card">
+        <div>
+            <img src="/img/denis2.jpg">
+          <p>Форма добавления студентов</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+   <section id="screens">
+    <h2 class="section-title">Десктопное приложение для расширенного управления буфером обмена «Clipy». Зворыгина Алина 1 курс</h2>
+    <p class="section-text">
+Приложение “Clipy” предназначенного для расширенного управления буфером обмена, которое позволит пользователям эффективно управлять историей копирования. Язык Python.   </p>
+
+    <div class="screenshots">
+      <div class="screen-card">
+        <div>
+            <img src="/img/alina1.png">
+          <p>Базовый интерфейс приложения
+</p>
+        </div>
+      </div>
+
+      <div class="screen-card">
+        <div>
+            <img src="/img/alina2.png">
+          <p>Форма настройки автоудаления</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="screens">
+    <h2 class="section-title">Telegram бот персонального ЗОЖ-коучинга «ЗОЖник». Куршаков Дмитрий 1 курс</h2>
+    <p class="section-text">
+ Сервис предназначен для комплексного мониторинга здоровья, трекинга ежедневной активности, водного баланса и сна.
+Одной из ключевых особенностей проекта является AI-анализ пользовательского профиля. Бот способен анализировать привычки и формировать персональные рекомендации на основе активности пользователя. Язык Python.    </p>
+
+    <div class="screenshots">
+      <div class="screen-card">
+        <div>
+            <img src="/img/dima1.jpg">
+          <p>Базовый интерфейс приложения
+</p>
+        </div>
+      </div>
+
+      <div class="screen-card">
+        <div>
+            <img src="/img/dima2.jpg">
+          <p>Форма настройки автоудаления</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+   <section id="screens">
+    <h2 class="section-title">Реальный проект от заказчика Артема Зонова "Level Dance". Куршаков Дмитрий 1 курс</h2>
+    <p class="section-text">
+ Модуль Telegram-бота «Level Dance» для автоматизации танцевальных мероприятий. Система позволяет организовывать офлайн-турниры, собирать заявки участников, продавать билеты для зрителей, проводить оценивание выступлений и автоматически формировать итоговые результаты. Одной из ключевых функций является генерация оптимального расписания с учетом пересечений участников между командами. Также реализовано автоматическое формирование итоговых отчетов в форматах .xlsx и .docx. Все данные доступны в собственной CRM-системе сервиса. Язык Python.
+    <div class="screenshots">
+      <div class="screen-card">
+        <div>
+            <img src="/img/dima3.png">
+          <p> Пользовательский и административный интерфейс
+</p>
+        </div>
+      </div>
+
+      <div class="screen-card">
+        <div>
+            <img src="/img/dima4.jpg">
+          <p>Пример генерации итоговых баллов участников мероприятия</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="screens">
+    <h2 class="section-title">Фитнес сайт "Твой шаг". Зяблицева Ирина 1 курс</h2>
+    <p class="section-text">
+ Сервис предназначен для онлайн-тренировок по йоге, аэробике и пилатесу.
+Одной из ключевых особенностей проекта является автоматическая смена сложности и переход между тренировками. Система анализирует просмотренные видео и отмечает их зелёной плашкой «Тренировка завершена!», а также предлагает следующее занятие через стрелку перехода, что позволяет избежать остановочного эффекта и поддерживать мотивацию пользователя.
+    <div class="screenshots">
+      <div class="screen-card">
+        <div>
+            <img src="/img/irina1.jpg">
+          <p>Главная страница
+</p>
+        </div>
+      </div>
+
+      <div class="screen-card">
+        <div>
+            <img src="/img/irina2.jpg">
+          <p>Тренировки по направлениям</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+
+  <footer>
+    <p>© 2026 Колледж IT TOP. Под руководством старшего преподавателя Сусловой Татьяны.</p>
+  </footer>
+
+  <script>
+    const cards = document.querySelectorAll('.work-card, .screen-card');
+
+    cards.forEach(card => {
+      card.addEventListener('click', () => {
+        card.classList.toggle('active');
+      });
+    });
+  </script>
+</body>
+</html>
